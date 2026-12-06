@@ -1,0 +1,136 @@
+name: deploy
+
+# Every push to main: run the test suite and build the image in parallel; when both pass, publish
+# ghcr.io/relic-ad/cloud:main-<utc timestamp>-<sha>. Flux (relic-ad/infra) picks the new tag up,
+# runs the migrations once and rolls the panel out with zero downtime. The last job waits until
+# https://cloud.relic.ad serves the new release.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/relic-ad/cloud
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: '0'
+  # .cargo/config.toml puts the build dir under ~/.cargo/build; keep it in target/ so it's cached.
+  CARGO_BUILD_BUILD_DIR: ${{ github.workspace }}/target/build-dir
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install sqlite3 (the tests load the schema dump with it)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq sqlite3
+      - name: Install the toolchain from rust-toolchain.toml
+        run: rustup toolchain install && rustup show active-toolchain
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: deploy-test
+      - name: Test
+        run: cargo test --locked
+
+  build:
+    name: build image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    outputs:
+      candidate: ${{ steps.meta.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install the toolchain from rust-toolchain.toml
+        run: rustup toolchain install && rustup show active-toolchain
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: deploy-release
+      - name: Build the panel
+        run: cargo build --release --locked
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.2'
+      - name: Build the front end
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+      - name: Assemble
+        run: |
+          dist="dist/skyport-panel"
+          mkdir -p "$dist/resources"
+          install -m 0755 target/release/skyport-panel "$dist/skyport-panel"
+          cp -R public "$dist/public"
+          rm -f "$dist/public/hot"
+          cp -R resources/views "$dist/resources/views"
+          git archive HEAD storage database/.gitignore | tar -x -C "$dist"
+          printf '%s\n' "${GITHUB_SHA}" > "$dist/public/REVISION"
+          test -f "$dist/public/build/manifest.json" || test -f "$dist/public/build/.vite/manifest.json"
+      - id: meta
+        run: echo "candidate=${IMAGE}:candidate-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.candidate }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.title=Relic Cloud panel
+
+  publish:
+    name: publish release tag
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: tag
+        run: echo "tag=main-$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - name: Tag the tested image as a release
+        run: |
+          docker buildx imagetools create \
+            -t "${IMAGE}:${{ steps.tag.outputs.tag }}" -t "${IMAGE}:latest" \
+            "${{ needs.build.outputs.candidate }}"
+          echo "Published \`${IMAGE}:${{ steps.tag.outputs.tag }}\`" >> "$GITHUB_STEP_SUMMARY"
+
+  verify:
+    name: wait for the rollout
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Wait until cloud.relic.ad serves this commit
+        run: |
+          for i in $(seq 1 120); do
+            rev=$(curl -fsS --max-time 10 https://cloud.relic.ad/REVISION 2>/dev/null || true)
+            if [ "$rev" = "$GITHUB_SHA" ]; then
+              echo "Live: $GITHUB_SHA"
+              curl -fsS --max-time 10 -o /dev/null -w "/up: %{http_code}\n" https://cloud.relic.ad/up
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::cloud.relic.ad still serves ${rev:-nothing}; check Flux (relic-ad/infra) and the migration job."
+          exit 1
