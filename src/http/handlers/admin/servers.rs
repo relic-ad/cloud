@@ -1,5 +1,5 @@
 //! `/admin/servers` (`ServersController`): servers, their startup settings and allocations, and
-//! the skyportd calls that keep the node in step.
+//! the Gravity calls that keep the node in step.
 
 use std::collections::HashMap;
 
@@ -17,7 +17,7 @@ use crate::services::server_management::{self, PrimaryChange, ServerFields};
 use crate::services::{server_events, server_power, server_variables};
 use crate::support::time::iso8601_opt;
 
-const SYNC_WARNING: &str = "skyportd could not be updated automatically. This server will need to be synced later.";
+const SYNC_WARNING: &str = "Gravity could not be updated automatically. This server will need to be synced later.";
 
 #[laravel::query]
 pub struct ServerFilters {
@@ -247,7 +247,7 @@ async fn history(server: &Server) -> laravel::Result<Vec<Value>> {
 }
 
 /// Suspends the server: its owner and subusers lose access (web, API, SFTP and console) until it's
-/// unsuspended. skyportd is told it's suspended, so the node itself won't start it again, and to
+/// unsuspended. Gravity is told it's suspended, so the node itself won't start it again, and to
 /// stop it.
 pub async fn suspend(user: Authenticated<User>, mut server: Server) -> laravel::Result<Redirect> {
     if server.is_suspended() {
@@ -279,11 +279,11 @@ pub async fn suspend(user: Authenticated<User>, mut server: Server) -> laravel::
 
     Ok(response.with(
         "warning",
-        "skyportd could not be reached to stop the server. It may keep running until it's stopped from the node.",
+        "Gravity could not be reached to stop the server. It may keep running until it's stopped from the node.",
     ))
 }
 
-/// Gives the server back to its users. It stays stopped until someone starts it; skyportd is told
+/// Gives the server back to its users. It stays stopped until someone starts it; Gravity is told
 /// so it allows starting it again.
 pub async fn unsuspend(user: Authenticated<User>, mut server: Server) -> laravel::Result<Redirect> {
     let was_suspended = server.is_suspended();
@@ -455,7 +455,7 @@ fn resource(server: &Server, transfer: Option<&Value>, databases_count: u64) -> 
 
 fn synced_redirect(synced: bool, message: &str) -> Redirect {
     if synced {
-        success(format!("{message} skyportd saved the new server state."))
+        success(format!("{message} Gravity saved the new server state."))
     } else {
         success(message).with("warning", SYNC_WARNING)
     }
@@ -589,12 +589,12 @@ pub async fn store(user: Authenticated<User>, Valid(input): Valid<StoreServer>) 
     server_events::record(server.id, server_events::KIND_CREATED, Some(message), Some(user.id)).await?;
 
     if synced {
-        return Ok(success("Server created. skyportd saved the server state."));
+        return Ok(success("Server created. Gravity saved the server state."));
     }
 
     Ok(success("Server created.").with(
         "warning",
-        "skyportd could not be updated automatically. This server will need to be synced later.",
+        "Gravity could not be updated automatically. This server will need to be synced later.",
     ))
 }
 
@@ -697,7 +697,7 @@ pub async fn update(server: Server, Valid(input): Valid<UpdateServer>) -> larave
     }
 
     if updated.synced {
-        return Ok(success("Server updated. skyportd saved the new server state."));
+        return Ok(success("Server updated. Gravity saved the new server state."));
     }
 
     Ok(success("Server updated.").with("warning", SYNC_WARNING))
@@ -732,11 +732,11 @@ pub async fn update_startup(server: Server, Valid(input): Valid<UpdateStartup>) 
 
     if synced {
         return Ok(success(
-            "Startup settings updated. skyportd saved the new server state.",
+            "Startup settings updated. Gravity saved the new server state.",
         ));
     }
 
-    Ok(success("Startup settings updated.").with("warning", "skyportd could not be updated automatically."))
+    Ok(success("Startup settings updated.").with("warning", "Gravity could not be updated automatically."))
 }
 
 /// `StoreServerAllocationRequest`.
@@ -811,10 +811,10 @@ pub async fn destroy(server: Server, request: Request) -> laravel::Result<Redire
     };
 
     Ok(match (removed_remotely, databases_failed) {
-        (true, false) => done("Server deleted. skyportd removed the server state."),
+        (true, false) => done("Server deleted. Gravity removed the server state."),
         (false, true) => done("Server deleted.").with(
             "warning",
-            "skyportd and one or more database hosts could not be updated automatically.",
+            "Gravity and one or more database hosts could not be updated automatically.",
         ),
         (true, true) => done("Server deleted.").with(
             "warning",
@@ -822,7 +822,7 @@ pub async fn destroy(server: Server, request: Request) -> laravel::Result<Redire
         ),
         (false, false) => done("Server deleted.").with(
             "warning",
-            "skyportd could not be updated automatically. This server may still exist on the node until it is reconciled.",
+            "Gravity could not be updated automatically. This server may still exist on the node until it is reconciled.",
         ),
     })
 }
@@ -848,11 +848,11 @@ pub async fn bulk_destroy(Valid(input): Valid<BulkDestroyServers>) -> laravel::R
     Ok(response)
 }
 
-/// The server's install log as a download, or a warning when skyportd can't provide it.
+/// The server's install log as a download, or a warning when Gravity can't provide it.
 pub async fn install_log(server: Server) -> laravel::Result<Response> {
     let Some(contents) = daemon::admin::install_log(&server).await else {
         return Ok(Redirect::back()
-            .with("warning", "skyportd could not provide the install log for this server.")
+            .with("warning", "Gravity could not provide the install log for this server.")
             .into_response());
     };
 
@@ -869,7 +869,7 @@ pub async fn reinstall(user: Authenticated<User>, server: Server) -> laravel::Re
     Ok(match daemon::admin::reinstall_server(&server).await? {
         Ok(()) => {
             server_events::record(server.id, server_events::KIND_REINSTALL_REQUESTED, None, Some(user.id)).await?;
-            success("Server reinstall requested. skyportd will clear the server files and install it again.")
+            success("Server reinstall requested. Gravity will clear the server files and install it again.")
         }
         Err(message) => Redirect::back().with("warning", message),
     })

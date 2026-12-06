@@ -1,6 +1,6 @@
 //! The admin side of servers (PHP's `ServerManagementService` and the admin half of
 //! `ServerAllocationService`): creating, editing and deleting servers, and the allocations they
-//! hold. Every change is pushed to skyportd afterwards; `synced` says whether it took.
+//! hold. Every change is pushed to Gravity afterwards; `synced` says whether it took.
 
 use laravel::db::{self, col};
 use laravel::model::{Relation, create, update};
@@ -104,7 +104,7 @@ pub async fn reserved_by_transfer(allocation_id: i64, except_server_id: Option<i
 }
 
 /// Creates the server on its primary allocation (`installing`) and pushes it to the node, which
-/// must be online. Returns the server and whether skyportd saved it.
+/// must be online. Returns the server and whether Gravity saved it.
 pub async fn create(
     fields: ServerFields,
     docker_image: Option<String>,
@@ -305,7 +305,7 @@ pub async fn update(server: &Server, fields: ServerFields) -> laravel::Result<Up
 }
 
 /// Saves the startup overrides and, when submitted, merges `variables` into the stored values
-/// (keeping only those that differ from the cargo's defaults). Returns whether skyportd saved it.
+/// (keeping only those that differ from the cargo's defaults). Returns whether Gravity saved it.
 pub async fn update_startup(
     server: &Server,
     startup_command_override: Option<String>,
@@ -444,7 +444,7 @@ async fn sync(server_id: i64) -> laravel::Result<bool> {
 }
 
 /// Gives the server an extra allocation: `allocation_id`, or else the node's free allocation
-/// with the lowest port. Returns whether skyportd saved it.
+/// with the lowest port. Returns whether Gravity saved it.
 pub async fn assign_allocation(server: &Server, allocation_id: Option<i64>) -> laravel::Result<bool> {
     Ok(assign(server, allocation_id).await?.1)
 }

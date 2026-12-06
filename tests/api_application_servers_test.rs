@@ -294,7 +294,7 @@ async fn servers_are_created_on_online_nodes_and_pushed(app: Application) -> lar
             && request.data()["server"]["id"] == id
     });
 
-    // skyportd refuses: still created, not synced.
+    // Gravity refuses: still created, not synced.
     let _http = fake_daemon().with(SYNC_URL, 500);
     let second = free_allocation(&f, 25601).await?;
     app.post(servers(""))
@@ -613,7 +613,7 @@ async fn the_install_log_is_downloaded_from_skyportd(app: Application) -> larave
         .assert_json_path("errors.0.code", "InstallLogUnavailable")
         .assert_json_path(
             "errors.0.detail",
-            "skyportd could not provide the install log for this server.",
+            "Gravity could not provide the install log for this server.",
         );
 
     Ok(())
@@ -637,7 +637,7 @@ async fn servers_are_deleted_from_skyportd_and_the_panel(app: Application) -> la
         request.method() == Method::DELETE && request.url().ends_with(&format!("/api/daemon/servers/{}", f.server.id))
     });
 
-    // skyportd can't be reached: deleted anyway, and the response says so.
+    // Gravity can't be reached: deleted anyway, and the response says so.
     let other = sibling(&f, "Beta", 25590).await?;
     let _http = fake_daemon().with(&any_server_url(), 500);
     app.delete(server_path(&other, ""))

@@ -25,9 +25,9 @@ pub fn server_summary(server: &Server) -> Value {
     json!({ "id": server.id, "name": server.name, "status": server.status })
 }
 
-pub const SYNC_WARNING: &str = "skyportd could not be updated automatically. This server will need to be synced later.";
+pub const SYNC_WARNING: &str = "Gravity could not be updated automatically. This server will need to be synced later.";
 
-/// Pushes `server`'s configuration to skyportd and redirects back with `success`, adding
+/// Pushes `server`'s configuration to Gravity and redirects back with `success`, adding
 /// [`SYNC_WARNING`] when the daemon couldn't be updated (PHP's `sync*` controller helpers).
 pub async fn sync_back(server: &Server, success: &str) -> laravel::Result<Response> {
     let fresh = Server::find(server.id).await?.unwrap_or_else(|| server.clone());

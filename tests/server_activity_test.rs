@@ -1,4 +1,4 @@
-//! The per-server activity log: events skyportd reports through `POST /api/daemon/activity`, and
+//! The per-server activity log: events Gravity reports through `POST /api/daemon/activity`, and
 //! the server's activity page.
 
 use app::config::skyport::PROTOCOL_VERSION;

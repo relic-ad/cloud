@@ -9,7 +9,7 @@ use crate::models::{Server, User};
 pub struct ServerEvent {
     pub id: i64,
     pub server_id: i64,
-    /// Who caused it; `None` for what skyportd reported.
+    /// Who caused it; `None` for what Gravity reported.
     pub user_id: Option<i64>,
     /// One of the `server_events::KIND_*` constants.
     pub kind: String,

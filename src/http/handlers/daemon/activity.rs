@@ -1,4 +1,4 @@
-//! `POST /api/daemon/activity`: server activity skyportd saw first-hand (console commands, power
+//! `POST /api/daemon/activity`: server activity Gravity saw first-hand (console commands, power
 //! actions over the websocket, SFTP changes), sent in batches.
 
 use laravel::prelude::*;

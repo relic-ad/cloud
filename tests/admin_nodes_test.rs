@@ -329,7 +329,7 @@ async fn updating_a_node_pushes_its_configuration_to_skyportd(app: Application) 
         ])
         .await
         .assert_redirect()
-        .assert_session_has("success", "Node updated. skyportd applied the new configuration.")
+        .assert_session_has("success", "Node updated. Gravity applied the new configuration.")
         .assert_session_missing("warning");
 
     http.assert_sent(|request| {
@@ -380,7 +380,7 @@ async fn a_failed_push_warns_that_the_node_needs_reconfiguring(app: Application)
         .assert_session_has("success", "Node updated.")
         .assert_session_has(
             "warning",
-            "skyportd could not be updated automatically. This node will need to be reconfigured.",
+            "Gravity could not be updated automatically. This node will need to be reconfigured.",
         );
     http.assert_sent_count(1);
 
@@ -393,7 +393,7 @@ async fn a_failed_push_warns_that_the_node_needs_reconfiguring(app: Application)
         .assert_session_has("success", "Node updated.")
         .assert_session_has(
             "warning",
-            "skyportd could not be updated automatically. This node will need to be reconfigured.",
+            "Gravity could not be updated automatically. This node will need to be reconfigured.",
         );
     http.assert_sent_count(1);
 
@@ -590,7 +590,7 @@ async fn nodes_accept_hostnames_and_ipv4_addresses(app: Application) -> laravel:
         "node-01.example.com",
         "eu-west-1.nodes.skyport.sh",
         "localhost",
-        "skyportd",
+        "Gravity",
         "203.0.113.10",
         "192.168.1.50",
         "127.0.0.1",
@@ -632,7 +632,7 @@ async fn a_poisoned_node_fqdn_is_never_called(app: Application) -> laravel::Resu
         .assert_session_has("success", "Node updated.")
         .assert_session_has(
             "warning",
-            "skyportd could not be updated automatically. This node will need to be reconfigured.",
+            "Gravity could not be updated automatically. This node will need to be reconfigured.",
         );
     http.assert_sent_count(0);
 

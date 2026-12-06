@@ -1,7 +1,7 @@
 //! The Application API's servers and their allocations (the PHP panel's
 //! `Api\V1\Application\ServerController` and `ServerAllocationController`), over
 //! `services::{server_management, server_allocations, server_power, server_transfer}`. Changes
-//! are pushed to skyportd afterwards (`meta.daemon_synced`).
+//! are pushed to Gravity afterwards (`meta.daemon_synced`).
 
 use std::collections::HashMap;
 
@@ -203,7 +203,7 @@ pub struct StoreServer {
 }
 
 /// `POST /api/v1/application/servers`: creates the server on an online node and pushes it to
-/// skyportd (`meta.daemon_synced`).
+/// Gravity (`meta.daemon_synced`).
 pub async fn store(_auth: ApiAuth, request: Request) -> laravel::Result<Response> {
     let input: StoreServer = request.validate().await?;
     let cargo = Cargo::find_or_fail(input.cargo_id).await?;
@@ -416,7 +416,7 @@ pub async fn update_startup(_auth: ApiAuth, server: Server, request: Request) ->
     ))
 }
 
-/// `POST /api/v1/application/servers/{server}/reinstall`: asks skyportd to reinstall it; a
+/// `POST /api/v1/application/servers/{server}/reinstall`: asks Gravity to reinstall it; a
 /// refusal is a `422 DaemonReinstallError`.
 pub async fn reinstall(_auth: ApiAuth, server: Server) -> laravel::Result<Response> {
     match server_power::dispatch(&server, "reinstall").await? {
@@ -435,14 +435,14 @@ pub async fn reinstall(_auth: ApiAuth, server: Server) -> laravel::Result<Respon
     }
 }
 
-/// `GET /api/v1/application/servers/{server}/install-log`: the log from skyportd as a download,
+/// `GET /api/v1/application/servers/{server}/install-log`: the log from Gravity as a download,
 /// or `502 InstallLogUnavailable`.
 pub async fn install_log(_auth: ApiAuth, server: Server) -> laravel::Result<Response> {
     let Some(contents) = daemon::admin::install_log(&server).await else {
         return Ok(error_response(
             "InstallLogUnavailable",
             StatusCode::BAD_GATEWAY,
-            "skyportd could not provide the install log for this server.",
+            "Gravity could not provide the install log for this server.",
             None,
         ));
     };

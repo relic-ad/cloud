@@ -1,7 +1,7 @@
 //! S3-compatible storage for backups (AWS, MinIO, Backblaze B2, Cloudflare R2, Wasabi, ...).
 //!
 //! The panel never handles archive bytes: it signs URLs with AWS Signature Version 4 and hands
-//! them to skyportd, which uploads the parts of a multipart upload, completes it, and downloads
+//! them to Gravity, which uploads the parts of a multipart upload, completes it, and downloads
 //! the archive again to restore it. Browsers download through a short-lived presigned URL.
 
 use std::fmt::Write as _;

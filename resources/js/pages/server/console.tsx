@@ -422,7 +422,7 @@ function ConsoleRenderedLine({ line }: { line: ConsoleLine }) {
 				consoleLineClasses(line.tone),
 			)}
 		>
-			{line.tone === "system" ? "[Skyport Daemon]: " : null}
+			{line.tone === "system" ? "[Gravity]: " : null}
 			{line.tone === "input" ? "> " : null}
 			<ConsoleLineText text={line.text} />
 		</div>

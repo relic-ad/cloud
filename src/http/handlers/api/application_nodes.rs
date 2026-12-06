@@ -296,7 +296,7 @@ pub async fn bulk_destroy(_auth: ApiAuth, request: Request) -> laravel::Result<R
 }
 
 /// `POST /api/v1/application/nodes/{node}/configuration-token`: an enrollment token for
-/// skyportd's `configure` command.
+/// Gravity's `configure` command.
 pub async fn configuration_token(_auth: ApiAuth, mut node: Node) -> laravel::Result<Response> {
     let issued = node_configuration::issue(&mut node).await?;
 

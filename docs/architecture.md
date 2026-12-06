@@ -164,7 +164,7 @@ add a mutating route.
 **Rate limits**: use `throttle_client(ClientLimiter::..)` for the PHP panel's named limiters and
 `Throttle::per_minute(n).bucket("name")` for inline `throttle:n,1`.
 
-**The daemon (skyportd) HTTP client** goes in `src/daemon/`: a `DaemonClient` built from a `Node`
+**The daemon (Gravity) HTTP client** goes in `src/daemon/`: a `DaemonClient` built from a `Node`
 (base URL `scheme://fqdn:daemon_port`, `use_ssl` picking https/wss, the node credential as bearer
 token) with one method per daemon endpoint, mirroring the PHP services that call `Http::`
 (`ServerPowerService`, `ServerFilesystemService`, ...). Use `laravel::http::client` so tests can
@@ -183,7 +183,7 @@ Each test gets a migrated SQLite database that's rolled back afterwards. Helpers
   `.suspended()`, `.with_two_factor()` (TOTP secret `JBSWY3DPEHPK3PXP`, recovery code
   `recovery-code-1`).
 - `set_password_hash(&user, hash)`: store a PHP-made hash as-is.
-- `fake_daemon()` + `daemon_url(&node, "/api/servers/*")`: fake skyportd; requests no pattern
+- `fake_daemon()` + `daemon_url(&node, "/api/servers/*")`: fake Gravity; requests no pattern
   matches fail.
 - Requests: `app.get(..).acting_as(&user)`, `.with_session(json!({..}))`, `.from("/page")`,
   `.form([..])`, `.json(..)`; assertions such as `assert_inertia().component(..).equals(..)`,

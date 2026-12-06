@@ -289,7 +289,7 @@ export default function ShowNode({
                                             value: String(node.sftp_port),
                                         },
                                         {
-                                            label: 'skyportd',
+                                            label: 'Gravity',
                                             value:
                                                 node.daemon_version ??
                                                 'Unknown',
@@ -393,7 +393,7 @@ export default function ShowNode({
                         >
                             <RecordSection
                                 title="Connection"
-                                description="Saving pushes the new settings to skyportd at the node's current address."
+                                description="Saving pushes the new settings to Gravity at the node's current address."
                             >
                                 <NodeFormFields
                                     data={form.data}

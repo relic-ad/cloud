@@ -266,7 +266,7 @@ Every authenticated response includes `X-RateLimit-Limit` and `X-RateLimit-Remai
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/v1/client/servers` | `server.read` | List accessible servers (`?status=`, `?node_id=`, `?search=`, `?scope=all` admin, `?include=`, `?pagination=cursor`) |
 | `GET` | `/api/v1/client/servers/{server}` | `server.read` | Show server details & effective permissions (`?include=node,cargo,allocation,allocations`) |
-| `GET` | `/api/v1/client/servers/{server}/websocket` | `control.console` | Issue short-lived `skyportd` WebSocket URL and JWT token with intersected permissions |
+| `GET` | `/api/v1/client/servers/{server}/websocket` | `control.console` | Issue short-lived `Gravity` WebSocket URL and JWT token with intersected permissions |
 | `POST` | `/api/v1/client/servers/{server}/power` | `control.{start\|stop\|restart\|kill\|reinstall}` | Send power signal (`start`, `stop`, `restart`, `kill`, `reinstall`) |
 
 **Live Console Flow**:
@@ -382,7 +382,7 @@ Every authenticated response includes `X-RateLimit-Limit` and `X-RateLimit-Remai
 | `POST` | `/nodes` | `admin.nodes.create` | Register node |
 | `DELETE` | `/nodes/bulk` | `admin.nodes.delete` | Bulk delete nodes (`ids[]`) |
 | `GET` | `/nodes/{node}` | `admin.nodes.read` | Show node details |
-| `PATCH` | `/nodes/{node}` | `admin.nodes.update` | Update node & push configuration to `skyportd` |
+| `PATCH` | `/nodes/{node}` | `admin.nodes.update` | Update node & push configuration to `Gravity` |
 | `DELETE` | `/nodes/{node}` | `admin.nodes.delete` | Delete node |
 | `POST` | `/nodes/{node}/configuration-token` | `admin.nodes.configure` | Issue one-time daemon enrollment token |
 | `GET` | `/nodes/{node}/allocations` | `admin.allocations.read` | List allocations on node (`?status=free\|assigned`, `?search=`) |
@@ -410,16 +410,16 @@ Every authenticated response includes `X-RateLimit-Limit` and `X-RateLimit-Remai
 | Method | Path | Required Permission | Description |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/servers` | `admin.servers.read` | List servers (`?user_id=`, `?node_id=`, `?cargo_id=`, `?status=`, `?search=`, `?include=`) |
-| `POST` | `/servers` | `admin.servers.create` | Provision server & sync to `skyportd` |
+| `POST` | `/servers` | `admin.servers.create` | Provision server & sync to `Gravity` |
 | `DELETE` | `/servers/bulk` | `admin.servers.delete` | Bulk delete servers (`ids[]`) |
 | `GET` | `/servers/{server}` | `admin.servers.read` | Inspect full server configuration |
 | `PATCH` | `/servers/{server}` | `admin.servers.update` | Update server limits, owner, primary allocation |
 | `PATCH` | `/servers/{server}/startup` | `admin.servers.startup` | Update startup command, image, environment variables |
 | `GET` | `/servers/{server}/allocations` | `admin.servers.read` | List primary and extra allocations assigned to server |
-| `POST` | `/servers/{server}/allocations` | `admin.servers.update` | Assign an extra allocation (`allocation_id` optional) & sync to `skyportd` |
-| `PATCH` | `/servers/{server}/allocations/primary` | `admin.servers.update` | Switch primary allocation (`allocation_id`) & sync to `skyportd` |
-| `DELETE` | `/servers/{server}/allocations/{allocation}` | `admin.servers.update` | Release non-primary allocation & sync to `skyportd` |
-| `POST` | `/servers/{server}/reinstall` | `admin.servers.reinstall` | Reinstall server on `skyportd` |
+| `POST` | `/servers/{server}/allocations` | `admin.servers.update` | Assign an extra allocation (`allocation_id` optional) & sync to `Gravity` |
+| `PATCH` | `/servers/{server}/allocations/primary` | `admin.servers.update` | Switch primary allocation (`allocation_id`) & sync to `Gravity` |
+| `DELETE` | `/servers/{server}/allocations/{allocation}` | `admin.servers.update` | Release non-primary allocation & sync to `Gravity` |
+| `POST` | `/servers/{server}/reinstall` | `admin.servers.reinstall` | Reinstall server on `Gravity` |
 | `GET` | `/servers/{server}/install-log` | `admin.servers.install_log` | Fetch server installation output |
 | `POST` | `/servers/{server}/transfer` | `admin.servers.transfer` | Start node-to-node transfer |
 | `POST` | `/servers/{server}/transfer/cancel` | `admin.servers.transfer` | Cancel active server transfer |

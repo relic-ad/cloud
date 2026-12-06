@@ -197,7 +197,7 @@ async fn the_primary_allocation_is_changed_and_pushed(app: Application) -> larav
         .assert_json_path("meta.daemon_synced", true)
         .assert_json_path("meta.unchanged", true);
 
-    // skyportd refusing the push is reported.
+    // Gravity refusing the push is reported.
     let _http = fake_daemon().with(SYNC_URL, client::response().status(500));
     app.patch(api(&f, "/networking/allocations/primary"))
         .token(&token)

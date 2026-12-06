@@ -1,5 +1,5 @@
-//! Server backups (PHP's `ServerBackupService`): the panel keeps the record and quota, skyportd
-//! makes, restores and deletes the archives. With the S3 driver skyportd uploads each archive
+//! Server backups (PHP's `ServerBackupService`): the panel keeps the record and quota, Gravity
+//! makes, restores and deletes the archives. With the S3 driver Gravity uploads each archive
 //! through presigned URLs and the panel deletes it from the bucket itself.
 
 use laravel::db;

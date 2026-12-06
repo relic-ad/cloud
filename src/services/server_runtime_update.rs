@@ -1,4 +1,4 @@
-//! Server state callbacks from skyportd (the PHP panel's `ServerRuntimeUpdateService`): runtime
+//! Server state callbacks from Gravity (the PHP panel's `ServerRuntimeUpdateService`): runtime
 //! status and install failures, backup results and transfer progress, all through
 //! `POST /api/daemon/servers/{server}/runtime`.
 
@@ -25,7 +25,7 @@ pub struct RuntimeUpdate {
 }
 
 /// Applies a callback from the daemon holding `daemon_secret` about `server`, and returns the
-/// server as it is now. The inner error is the message skyportd gets with a `422`.
+/// server as it is now. The inner error is the message Gravity gets with a `422`.
 pub async fn record(
     daemon_secret: &str,
     mut server: Server,

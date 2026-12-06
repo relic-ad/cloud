@@ -1,4 +1,4 @@
-//! The routes under `/api`: the daemon API skyportd calls and the public API (`/api/v1`).
+//! The routes under `/api`: the daemon API Gravity calls and the public API (`/api/v1`).
 
 use laravel::http::middleware::{LimitBody, LimitUploads};
 use laravel::routing::Router;

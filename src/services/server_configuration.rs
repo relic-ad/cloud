@@ -1,4 +1,4 @@
-//! The server configuration skyportd runs a server with (PHP's `ServerConfigurationService` and
+//! The server configuration Gravity runs a server with (PHP's `ServerConfigurationService` and
 //! `ServerVariables::resolve`), and the allocations a server holds (`Allocation::forServer`).
 
 use laravel::time::{Dates, ToSpan};
@@ -89,7 +89,7 @@ fn json_or(value: &Option<Value>, default: Value) -> Value {
 /// The message PHP throws when [`payload`] has no primary allocation to describe.
 pub const MISSING_PRIMARY_ALLOCATION: &str = "The server is missing its primary allocation.";
 
-/// The `server` payload of skyportd's sync endpoint, or `None` when the server has no primary
+/// The `server` payload of Gravity's sync endpoint, or `None` when the server has no primary
 /// allocation (PHP throws, and callers treat it as a failed sync).
 pub async fn payload(server: &Server) -> laravel::Result<Option<Value>> {
     let Some(allocation_id) = server.allocation_id else {
@@ -184,7 +184,7 @@ pub async fn payload(server: &Server) -> laravel::Result<Option<Value>> {
             "install_container": cargo.install_container,
             "install_entrypoint": cargo.install_entrypoint,
             // An admin can create (or keep) a server without its cargo's install script;
-            // skyportd then goes straight to starting it.
+            // Gravity then goes straight to starting it.
             "install_script": if server.skip_install_script { None } else { cargo.install_script.clone() },
             "requires_privileged": cargo.requires_privileged,
             "memory_mib": server.memory_mib,
@@ -208,7 +208,7 @@ pub async fn payload(server: &Server) -> laravel::Result<Option<Value>> {
         "name": server.name,
         "node_id": server.node_id,
         "status": server.status,
-        // skyportd keeps a suspended server stopped and refuses to start it, including
+        // Gravity keeps a suspended server stopped and refuses to start it, including
         // crash restarts and workflows that run on the node.
         "suspended": server.is_suspended(),
         "updated_at": server.updated_at.as_ref().map_or_else(|| now.clone(), iso8601),

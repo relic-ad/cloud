@@ -384,7 +384,7 @@ async fn failed_syncs_warn_that_the_daemon_needs_syncing(app: Application) -> la
         .assert_session_has("success", "Firewall rule created.")
         .assert_session_has(
             "warning",
-            "skyportd could not be updated automatically. This server will need to be synced later.",
+            "Gravity could not be updated automatically. This server will need to be synced later.",
         );
 
     Ok(())

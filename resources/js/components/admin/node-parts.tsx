@@ -196,8 +196,8 @@ export function NodeConnectionIndicator({
                         <p className="text-sm font-medium">Online</p>
                         <p className="text-xs text-muted-foreground">
                             {node.daemon_version
-                                ? `skyportd ${node.daemon_version}`
-                                : 'skyportd unknown'}
+                                ? `Gravity ${node.daemon_version}`
+                                : 'Gravity unknown'}
                         </p>
                     </div>
                 ) : presence === 'offline' ? (
@@ -786,7 +786,7 @@ export function ConfigureTab({
                         </AlertDialogTitle>
                         <AlertDialogDescription>
                             A daemon is already running for this node. If you
-                            continue, you will need to reconfigure skyportd with
+                            continue, you will need to reconfigure Gravity with
                             the new token before it can connect again.
                         </AlertDialogDescription>
                     </AlertDialogHeader>

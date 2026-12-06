@@ -1,5 +1,5 @@
 //! Mounts: host directories admins bind into servers' containers. The panel checks the paths;
-//! skyportd only mounts sources inside the node's `docker.allowed_mounts` directories.
+//! Gravity only mounts sources inside the node's `docker.allowed_mounts` directories.
 
 use crate::daemon;
 use crate::models::{Mount, Server};

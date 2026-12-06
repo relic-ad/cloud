@@ -1,4 +1,4 @@
-//! `POST /api/daemon/sftp/auth` (the PHP panel's `Daemon\SftpAuthController`): skyportd's SFTP
+//! `POST /api/daemon/sftp/auth` (the PHP panel's `Daemon\SftpAuthController`): Gravity's SFTP
 //! server asks whether `email.server_id` may log in with a password, or with a public key the user
 //! added to their account.
 //!
@@ -26,7 +26,7 @@ const DENIED: &str = "Invalid credentials.";
 const TOO_MANY: &str = "Too many authentication attempts. Please try again later.";
 const PERMISSION_FILE_SFTP: &str = "file.sftp";
 
-/// skyportd's login check.
+/// Gravity's login check.
 #[laravel::input]
 #[validate(anyone)]
 pub struct SftpLogin {
@@ -129,7 +129,7 @@ async fn burn_password_check(password: &str) {
     laravel::hash::check(password, hash).await;
 }
 
-/// The permissions skyportd enforces: everything for owners and admins, otherwise the subuser's
+/// The permissions Gravity enforces: everything for owners and admins, otherwise the subuser's
 /// granular `file.*` permissions (never legacy umbrella keys).
 fn permissions(user: &User, server: &Server, server_user: Option<&ServerUser>) -> Vec<String> {
     if user.is_admin || server.user_id == user.id {

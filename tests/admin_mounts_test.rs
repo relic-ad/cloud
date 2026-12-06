@@ -1,5 +1,5 @@
 //! Mounts: host directories admins bind into servers, their pages, and the sync that tells
-//! skyportd about them.
+//! Gravity about them.
 
 use app::models::{Allocation, Mount, Node, Server};
 use app::testing::{admin, daemon_url, enrolled_node, fake_daemon, user};

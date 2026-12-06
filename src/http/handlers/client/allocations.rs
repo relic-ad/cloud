@@ -80,7 +80,7 @@ pub async fn update_primary(
             PrimaryChange::Unchanged => Redirect::back().with("success", "Primary allocation unchanged."),
             PrimaryChange::Updated { synced: true } => Redirect::back().with(
                 "success",
-                "Primary allocation updated. skyportd saved the new server state.",
+                "Primary allocation updated. Gravity saved the new server state.",
             ),
             PrimaryChange::Updated { synced: false } => Redirect::back()
                 .with("success", "Primary allocation updated.")

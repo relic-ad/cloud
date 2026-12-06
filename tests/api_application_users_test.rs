@@ -804,7 +804,7 @@ async fn a_daemon_failure_during_deletion_is_reported(app: Application) -> larav
         .assert_json_path("attributes.remote_failures", 1)
         .assert_json_path(
             "attributes.warning",
-            "Some servers owned by this user could not be removed from skyportd automatically.",
+            "Some servers owned by this user could not be removed from Gravity automatically.",
         );
     assert!(User::find(owner.id).await?.is_none());
 

@@ -63,7 +63,7 @@ pub struct UpdatePrimary {
 }
 
 /// `PATCH /api/v1/client/servers/{server}/networking/allocations/primary`: makes one of the
-/// server's allocations its primary; `meta` says whether skyportd took it and whether anything
+/// server's allocations its primary; `meta` says whether Gravity took it and whether anything
 /// changed.
 pub async fn update_primary(auth: ApiAuth, server: Server, request: Request) -> laravel::Result<Response> {
     authorize_form_permission(&auth, &server, "allocation.update").await?;

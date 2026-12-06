@@ -1,5 +1,5 @@
 //! The per-server activity log: what people did on a server through the panel and the API (from
-//! the audit middleware), and what skyportd saw them do on the console and over SFTP.
+//! the audit middleware), and what Gravity saw them do on the console and over SFTP.
 
 use laravel::model::create;
 use laravel::time::{Dates, Timestamp, ToSpan};
@@ -9,12 +9,12 @@ use crate::models::{Server, ServerActivity, User};
 
 /// Entries older than this are pruned when new ones arrive.
 pub const KEEP_DAYS: i64 = 90;
-/// Most events skyportd may send in one request.
+/// Most events Gravity may send in one request.
 pub const MAX_BATCH: usize = 500;
 /// The largest `properties` object kept, in bytes of JSON; bigger ones are dropped.
 const MAX_PROPERTIES_BYTES: usize = 4096;
 
-/// What skyportd reports, and how the activity page words it.
+/// What Gravity reports, and how the activity page words it.
 pub const DAEMON_EVENTS: [(&str, &str); 9] = [
     ("server:console.command", "Sent a console command"),
     ("server:power.start", "Started the server"),
@@ -82,7 +82,7 @@ fn bounded(properties: Value) -> Value {
     }
 }
 
-/// One event skyportd sent.
+/// One event Gravity sent.
 #[derive(Debug, serde::Deserialize)]
 pub struct DaemonEvent {
     pub server_id: i64,
@@ -95,7 +95,7 @@ pub struct DaemonEvent {
     pub timestamp: i64,
 }
 
-/// Stores the events skyportd on `node_id` sent and returns how many were kept. Events for servers
+/// Stores the events Gravity on `node_id` sent and returns how many were kept. Events for servers
 /// on other nodes, unknown events and malformed ones are dropped; unknown users become `None`.
 pub async fn record_daemon_events(node_id: i64, events: Vec<Value>) -> laravel::Result<usize> {
     let events: Vec<DaemonEvent> = events

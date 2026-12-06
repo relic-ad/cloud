@@ -1,4 +1,4 @@
-//! Backup calls on skyportd (the daemon half of PHP's `ServerBackupService`).
+//! Backup calls on Gravity (the daemon half of PHP's `ServerBackupService`).
 
 use laravel::http::Method;
 use laravel::http::client::StreamedResponse;

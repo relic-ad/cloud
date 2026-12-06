@@ -79,7 +79,7 @@ pub async fn show(user: Authenticated<User>, server: Server) -> laravel::Result<
     .into_response())
 }
 
-/// Pushes the updated server to skyportd and redirects back (PHP's `syncServerUpdate`).
+/// Pushes the updated server to Gravity and redirects back (PHP's `syncServerUpdate`).
 async fn sync_update(server: &Server, success: &str, warning: &str) -> laravel::Result<Response> {
     let fresh = Server::find_or_fail(server.id).await?;
 
@@ -112,7 +112,7 @@ pub async fn update_general(
 
     sync_update(
         &server,
-        "Server settings updated. skyportd saved the new server state.",
+        "Server settings updated. Gravity saved the new server state.",
         super::SYNC_WARNING,
     )
     .await
@@ -172,7 +172,7 @@ pub async fn update_startup(
     sync_update(
         &server,
         success,
-        "skyportd could not be updated automatically. The new Docker image will be applied once this server can be synced again.",
+        "Gravity could not be updated automatically. The new Docker image will be applied once this server can be synced again.",
     )
     .await
 }

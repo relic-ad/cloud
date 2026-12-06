@@ -10,7 +10,7 @@ pub struct Mount {
     pub id: i64,
     pub name: String,
     pub description: Option<String>,
-    /// The path on the node. skyportd only mounts it when it sits inside one of the node's
+    /// The path on the node. Gravity only mounts it when it sits inside one of the node's
     /// `docker.allowed_mounts` directories.
     pub source: String,
     /// The path inside the container.

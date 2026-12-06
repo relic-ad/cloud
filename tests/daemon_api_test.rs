@@ -34,7 +34,7 @@ fn identity(extra: Value) -> Value {
 }
 
 fn incompatible() -> String {
-    format!("This version of skyportd isn't compatible with Skyport panel protocol v{PROTOCOL_VERSION}.")
+    format!("This version of Gravity isn't compatible with panel protocol v{PROTOCOL_VERSION}.")
 }
 
 /// A node whose daemon holds `secret`, with the daemon UUID `uuid`.

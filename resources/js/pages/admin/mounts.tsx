@@ -101,7 +101,7 @@ export function MountFields({
                 <p className="text-xs text-muted-foreground">
                     Nodes only mount paths inside a directory listed under{' '}
                     <code className="font-mono">docker.allowed_mounts</code> in
-                    their skyportd config.
+                    their Gravity config.
                 </p>
                 <InputError message={form.errors.source} />
             </div>

@@ -1,5 +1,5 @@
 //! Ports of `tests/Feature/Admin/UsersTest.php`: the user list, account changes, suspension,
-//! impersonation and deletion (with the owned servers removed from skyportd).
+//! impersonation and deletion (with the owned servers removed from Gravity).
 
 use app::models::{Allocation, Node, Server, ServerUser, User};
 use app::services::user_deletion;

@@ -246,7 +246,7 @@ function MountsTab({
     );
 }
 
-/** How long an install may run before the page suggests it is stuck: skyportd's default limit. */
+/** How long an install may run before the page suggests it is stuck: Gravity's default limit. */
 const STUCK_INSTALL_MS = 2 * 60 * 60 * 1000;
 
 const EVENT_LABELS: Record<string, string> = {
@@ -288,7 +288,7 @@ function HistoryTab({ history }: { history: ServerEvent[] }) {
     return (
         <RecordSection
             title="History"
-            description="Installs, failures and admin actions, newest first. skyportd reports install results and crashes as they happen."
+            description="Installs, failures and admin actions, newest first. Gravity reports install results and crashes as they happen."
         >
             <ol className="relative space-y-0">
                 {history.map((event, index) => (
@@ -326,7 +326,7 @@ function HistoryTab({ history }: { history: ServerEvent[] }) {
                             <p className="text-xs text-muted-foreground">
                                 {event.user
                                     ? `By ${event.user.name}`
-                                    : 'Reported by skyportd'}
+                                    : 'Reported by Gravity'}
                             </p>
                             {event.message && (
                                 <p
@@ -498,7 +498,7 @@ export default function ShowServer({
                         open={confirming === 'delete'}
                         onOpenChange={(open) => !open && setConfirming(null)}
                         title={`Delete ${server.name}?`}
-                        description="This can't be undone. The server, its files on the node and its databases are removed. If skyportd can't be reached, the server is removed from the panel anyway."
+                        description="This can't be undone. The server, its files on the node and its databases are removed. If Gravity can't be reached, the server is removed from the panel anyway."
                         loading={working}
                         onConfirm={() => act('delete', destroy.url(server.id))}
                     />
@@ -523,7 +523,7 @@ export default function ShowServer({
                                                 {formatRelativeTime(
                                                     installing_since,
                                                 )}
-                                                . skyportd stops installs after
+                                                . Gravity stops installs after
                                                 2 hours by default and reports
                                                 the failure; if nothing arrives,
                                                 the node may be offline. Check
@@ -800,7 +800,7 @@ export default function ShowServer({
                                 </ActionRow>
                                 <ActionRow
                                     title="Delete server"
-                                    description="Remove the server and its files. If skyportd is down, it's removed from the panel anyway."
+                                    description="Remove the server and its files. If Gravity is down, it's removed from the panel anyway."
                                 >
                                     <Button
                                         size="sm"

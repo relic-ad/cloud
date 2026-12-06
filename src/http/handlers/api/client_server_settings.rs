@@ -1,5 +1,5 @@
 //! The Client API's server settings (the PHP panel's `Api\V1\Client\ServerSettingController`): the
-//! settings overview, renaming and choosing the Docker image. Changes are pushed to skyportd
+//! settings overview, renaming and choosing the Docker image. Changes are pushed to Gravity
 //! (`meta.daemon_synced`).
 
 use laravel::model::update;

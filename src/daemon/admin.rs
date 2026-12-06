@@ -39,7 +39,7 @@ pub async fn delete_server(server: &Server) -> bool {
         tracing::warn!(
             server_id = server.id,
             node_id = server.node_id,
-            "skyportd kept the files of a deleted server; update skyportd on this node to remove them."
+            "Gravity kept the files of a deleted server; update Gravity on this node to remove them."
         );
     }
 
@@ -84,7 +84,7 @@ const SYNC_TIMEOUT_SECONDS: i64 = 5;
 const POWER_TIMEOUT_SECONDS: i64 = 10;
 
 /// Sends the configuration of `configuration` (usually `target` itself) to the node `target`
-/// runs on, as PHP's `ServerRemoteUpdateService::push`: whether skyportd accepted it. An
+/// runs on, as PHP's `ServerRemoteUpdateService::push`: whether Gravity accepted it. An
 /// unenrolled node, a server without a primary allocation and any daemon failure are `false`.
 pub async fn push_server(target: &Server, configuration: Option<&Server>) -> laravel::Result<bool> {
     let daemon = match DaemonClient::for_server(target).await {

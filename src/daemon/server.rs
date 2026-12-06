@@ -1,4 +1,4 @@
-//! Server lifecycle calls on skyportd for the client pages: pushing a server's configuration
+//! Server lifecycle calls on Gravity for the client pages: pushing a server's configuration
 //! (`ServerRemoteUpdateService::push`) and power signals (`ServerPowerService`).
 
 use laravel::http::Method;
@@ -10,7 +10,7 @@ use crate::models::Server;
 use crate::services::server_configuration;
 
 /// Sends the configuration of `configuration` (usually `target` itself) to the node `target`
-/// runs on. Returns whether skyportd accepted it; an unenrolled node, a server without a primary
+/// runs on. Returns whether Gravity accepted it; an unenrolled node, a server without a primary
 /// allocation and any daemon failure count as `false`, as in PHP.
 pub async fn push(target: &Server, configuration: Option<&Server>) -> laravel::Result<bool> {
     let daemon = match DaemonClient::for_server(target).await {

@@ -93,7 +93,7 @@ async fn validate_store(request: &Request, server: &Server) -> laravel::Result<S
 }
 
 /// `POST /api/v1/client/servers/{server}/networking/firewall`: stores the rule and pushes the
-/// server to skyportd (`meta.daemon_synced`).
+/// server to Gravity (`meta.daemon_synced`).
 pub async fn store(auth: ApiAuth, server: Server, request: Request) -> laravel::Result<Response> {
     authorize_form_permission(&auth, &server, "firewall.create").await?;
     let input = validate_store(&request, &server).await?;

@@ -1,6 +1,6 @@
 //! Daemon enrollment and node credentials (the PHP panel's `NodeConfigurationService`).
 //!
-//! An admin issues a one-hour enrollment token for a node; skyportd trades it once for a daemon
+//! An admin issues a one-hour enrollment token for a node; Gravity trades it once for a daemon
 //! secret (which authenticates its calls to the panel) and a callback token (which authenticates
 //! the panel's calls to it). Only SHA-256 hashes of the token and the secret are stored.
 
@@ -15,10 +15,10 @@ use crate::support::hashing::sha256_hex;
 use crate::support::random;
 use crate::support::time::iso8601;
 
-/// The UUID a fresh skyportd install reports before the panel assigns it one.
+/// The UUID a fresh Gravity install reports before the panel assigns it one.
 pub const DEFAULT_DAEMON_UUID: &str = "00000000-0000-0000-0000-000000000000";
 
-/// How often skyportd should send heartbeats and poll for tasks, in seconds.
+/// How often Gravity should send heartbeats and poll for tasks, in seconds.
 const HEARTBEAT_INTERVAL_SECONDS: u64 = 30;
 const TASK_POLL_INTERVAL_SECONDS: u64 = 5;
 
@@ -29,7 +29,7 @@ pub struct IssuedToken {
     pub expires_at: Timestamp,
 }
 
-/// What skyportd sends to enroll.
+/// What Gravity sends to enroll.
 #[derive(Debug, Clone)]
 pub struct Enrollment<'a> {
     pub token: &'a str,
@@ -88,7 +88,7 @@ pub async fn issue(node: &mut Node) -> laravel::Result<IssuedToken> {
 }
 
 /// Trades a valid, unused, unexpired enrollment token for the daemon's credentials. The inner
-/// error is the message skyportd shows (a `422`).
+/// error is the message Gravity shows (a `422`).
 pub async fn enroll(enrollment: &Enrollment<'_>) -> laravel::Result<Result<Value, String>> {
     let token_hash = sha256_hex(enrollment.token.as_bytes());
     let enrolled = db::transaction(async |_tx| {
@@ -166,7 +166,7 @@ pub async fn enroll(enrollment: &Enrollment<'_>) -> laravel::Result<Result<Value
     })))
 }
 
-/// The node settings skyportd applies on enrollment and after every heartbeat.
+/// The node settings Gravity applies on enrollment and after every heartbeat.
 pub async fn configuration_payload(node: &Node) -> laravel::Result<Value> {
     let location = Location::find_or_fail(node.location_id).await?;
     let updated_at = node.updated_at.unwrap_or_else(|| laravel::now().timestamp());

@@ -1,6 +1,6 @@
 //! A server's firewall rules. The PHP panel keeps this logic in its firewall controllers: a rule is
 //! stored or deleted, then the server's configuration (which carries the rules) is pushed to
-//! skyportd through `ServerRemoteUpdateService::push` ([`crate::daemon::server::push`]).
+//! Gravity through `ServerRemoteUpdateService::push` ([`crate::daemon::server::push`]).
 
 use laravel::model::create;
 
@@ -18,14 +18,14 @@ pub struct NewRule {
     pub notes: Option<String>,
 }
 
-/// Pushes the server's current configuration; whether skyportd accepted it.
+/// Pushes the server's current configuration; whether Gravity accepted it.
 async fn push(server: &Server) -> laravel::Result<bool> {
     let fresh = Server::find(server.id).await?.unwrap_or_else(|| server.clone());
 
     daemon::server::push(&fresh, None).await
 }
 
-/// Stores a rule for the server and pushes it. Returns the rule and whether skyportd took it.
+/// Stores a rule for the server and pushes it. Returns the rule and whether Gravity took it.
 pub async fn create(server: &Server, rule: NewRule) -> laravel::Result<(FirewallRule, bool)> {
     let rule = create!(FirewallRule {
         server_id: server.id,
@@ -43,7 +43,7 @@ pub async fn create(server: &Server, rule: NewRule) -> laravel::Result<(Firewall
     Ok((rule, synced))
 }
 
-/// Deletes one of the server's rules and pushes the rest. Returns whether skyportd took it.
+/// Deletes one of the server's rules and pushes the rest. Returns whether Gravity took it.
 pub async fn delete(server: &Server, rule: FirewallRule) -> laravel::Result<bool> {
     if rule.server_id != server.id {
         return Err(laravel::abort_with(422, "This rule does not belong to this server."));

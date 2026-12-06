@@ -7,7 +7,7 @@ use serde_json::Value;
 use super::message;
 use crate::services::node_configuration::{self, Enrollment};
 
-/// skyportd's enrollment request (`ConfigureDaemonRequest`).
+/// Gravity's enrollment request (`ConfigureDaemonRequest`).
 #[laravel::input]
 #[validate(anyone)]
 pub struct EnrollDaemon {

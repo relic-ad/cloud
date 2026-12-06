@@ -282,7 +282,7 @@ async fn server_owner_can_change_primary_allocation(app: Application) -> laravel
         .assert_redirect()
         .assert_session_has(
             "success",
-            "Primary allocation updated. skyportd saved the new server state.",
+            "Primary allocation updated. Gravity saved the new server state.",
         );
 
     assert_eq!(Server::find_or_fail(f.server.id).await?.allocation_id, Some(second.id));
@@ -313,7 +313,7 @@ async fn primary_changes_warn_when_the_daemon_is_not_updated(app: Application) -
         .assert_session_has("success", "Primary allocation updated.")
         .assert_session_has(
             "warning",
-            "skyportd could not be updated automatically. This server will need to be synced later.",
+            "Gravity could not be updated automatically. This server will need to be synced later.",
         );
 
     Ok(())

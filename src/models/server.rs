@@ -36,7 +36,7 @@ pub struct Server {
     pub startup_command_override: Option<String>,
     #[default]
     pub status: String,
-    /// Whether skyportd skips the cargo's install script for this server.
+    /// Whether Gravity skips the cargo's install script for this server.
     #[default]
     pub skip_install_script: bool,
     /// When an admin suspended the server; its users can't reach it meanwhile.

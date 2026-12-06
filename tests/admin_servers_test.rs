@@ -261,7 +261,7 @@ async fn admins_create_servers_and_push_them_to_skyportd(app: Application) -> la
         .json(server_form(&owner, &node, &cargo, &allocation))
         .await
         .assert_redirect()
-        .assert_session_has("success", "Server created. skyportd saved the server state.");
+        .assert_session_has("success", "Server created. Gravity saved the server state.");
 
     let server = Server::query()
         .filter(Server::name.eq("Paper Survival"))
@@ -367,7 +367,7 @@ async fn admins_choose_the_docker_image_and_variables(app: Application) -> larav
         .assert_redirect()
         .assert_session_has(
             "warning",
-            "skyportd could not be updated automatically. This server will need to be synced later.",
+            "Gravity could not be updated automatically. This server will need to be synced later.",
         );
 
     let server = Server::query().first().await?.expect("the server should exist");
@@ -419,7 +419,7 @@ async fn admins_change_startup_settings_and_variables(app: Application) -> larav
         .await
         .assert_redirect_back_without_errors()
         .assert_session_has("success", "Startup settings updated.")
-        .assert_session_has("warning", "skyportd could not be updated automatically.");
+        .assert_session_has("warning", "Gravity could not be updated automatically.");
     let updated = Server::find_or_fail(server.id).await?;
     assert_eq!(
         updated.variables,
@@ -471,7 +471,7 @@ async fn admins_update_servers_and_sync_skyportd(app: Application) -> laravel::R
         .json(update_form(&server, new_primary.id))
         .await
         .assert_redirect()
-        .assert_session_has("success", "Server updated. skyportd saved the new server state.");
+        .assert_session_has("success", "Server updated. Gravity saved the new server state.");
 
     let updated = Server::find_or_fail(server.id).await?;
     assert_eq!(updated.name, "Updated Server");
@@ -574,7 +574,7 @@ async fn a_new_owner_drops_the_old_owners_interconnects_and_subusers(app: Applic
         .acting_as(&admin)
         .json(form)
         .await
-        .assert_session_has("success", "Server updated. skyportd saved the new server state.");
+        .assert_session_has("success", "Server updated. Gravity saved the new server state.");
 
     assert_eq!(Server::find_or_fail(server.id).await?.user_id, new_owner.id);
     assert_eq!(
@@ -612,14 +612,14 @@ async fn admins_add_promote_and_release_extra_allocations(app: Application) -> l
         .acting_as(&admin)
         .json(json!({ "allocation_id": specific.id }))
         .await
-        .assert_session_has("success", "Allocation added. skyportd saved the new server state.");
+        .assert_session_has("success", "Allocation added. Gravity saved the new server state.");
     assert_eq!(Allocation::find_or_fail(specific.id).await?.server_id, Some(server.id));
 
     app.post(&path)
         .acting_as(&admin)
         .json(json!({}))
         .await
-        .assert_session_has("success", "Allocation added. skyportd saved the new server state.");
+        .assert_session_has("success", "Allocation added. Gravity saved the new server state.");
     assert_eq!(Allocation::find_or_fail(automatic.id).await?.server_id, Some(server.id));
 
     app.post(&path)
@@ -640,7 +640,7 @@ async fn admins_add_promote_and_release_extra_allocations(app: Application) -> l
         .await
         .assert_session_has(
             "success",
-            "Primary allocation updated. skyportd saved the new server state.",
+            "Primary allocation updated. Gravity saved the new server state.",
         );
     assert_eq!(Server::find_or_fail(server.id).await?.allocation_id, Some(specific.id));
     assert_eq!(Allocation::find_or_fail(primary.id).await?.server_id, Some(server.id));
@@ -657,7 +657,7 @@ async fn admins_add_promote_and_release_extra_allocations(app: Application) -> l
     app.delete(format!("{path}/{}", automatic.id))
         .acting_as(&admin)
         .await
-        .assert_session_has("success", "Allocation released. skyportd saved the new server state.");
+        .assert_session_has("success", "Allocation released. Gravity saved the new server state.");
     assert_eq!(Allocation::find_or_fail(automatic.id).await?.server_id, None);
 
     http.assert_sent(|request| request.data()["server"]["allocation"]["id"] == specific.id);
@@ -680,7 +680,7 @@ async fn admins_delete_servers_from_skyportd(app: Application) -> laravel::Resul
         .acting_as(&admin)
         .await
         .assert_redirect()
-        .assert_session_has("success", "Server deleted. skyportd removed the server state.");
+        .assert_session_has("success", "Server deleted. Gravity removed the server state.");
     assert!(Server::find(server.id).await?.is_none());
     assert_eq!(Allocation::find_or_fail(allocation.id).await?.server_id, None);
     http.assert_sent(|request| {
@@ -722,7 +722,7 @@ async fn failed_remote_deletes_still_delete_with_a_warning(app: Application) -> 
         .assert_session_has("success", "Server deleted.")
         .assert_session_has(
             "warning",
-            "skyportd could not be updated automatically. This server may still exist on the node until it is reconciled.",
+            "Gravity could not be updated automatically. This server may still exist on the node until it is reconciled.",
         );
     assert!(Server::find(server.id).await?.is_none());
 
@@ -777,7 +777,7 @@ async fn admins_download_install_logs_and_request_reinstalls(app: Application) -
         .assert_redirect()
         .assert_session_has(
             "success",
-            "Server reinstall requested. skyportd will clear the server files and install it again.",
+            "Server reinstall requested. Gravity will clear the server files and install it again.",
         );
     http.assert_sent(|request| {
         request.method() == Method::POST
@@ -795,7 +795,7 @@ async fn admins_download_install_logs_and_request_reinstalls(app: Application) -
         .acting_as(&admin)
         .await
         .assert_redirect()
-        .assert_session_has("warning", "skyportd could not provide the install log for this server.");
+        .assert_session_has("warning", "Gravity could not provide the install log for this server.");
     app.post(format!("/admin/servers/{}/reinstall", unreachable.id))
         .acting_as(&admin)
         .await
@@ -905,7 +905,7 @@ async fn a_poisoned_node_fqdn_fails_closed(app: Application) -> laravel::Result<
         .acting_as(&admin)
         .await
         .assert_redirect()
-        .assert_session_has("warning", "skyportd could not provide the install log for this server.");
+        .assert_session_has("warning", "Gravity could not provide the install log for this server.");
     assert!(!app::daemon::admin::push_server(&server, None).await?);
     assert!(!app::daemon::admin::delete_server(&server).await);
     http.assert_sent_count(0);
@@ -996,7 +996,7 @@ async fn nodes_refuse_servers_past_their_limits_or_in_maintenance(app: Applicati
         .json(form.clone())
         .await
         .assert_redirect()
-        .assert_session_has("success", "Server created. skyportd saved the server state.");
+        .assert_session_has("success", "Server created. Gravity saved the server state.");
     assert_eq!(Server::query().count().await?, 2);
 
     // Disk is limited on its own, and maintenance refuses everything.
@@ -1161,7 +1161,7 @@ async fn suspending_warns_when_skyportd_cannot_stop_the_server(app: Application)
         .assert_redirect()
         .assert_session_has(
             "warning",
-            "skyportd could not be reached to stop the server. It may keep running until it's stopped from the node.",
+            "Gravity could not be reached to stop the server. It may keep running until it's stopped from the node.",
         );
     assert!(Server::find_or_fail(server.id).await?.is_suspended());
 
@@ -1202,7 +1202,7 @@ async fn admins_can_skip_the_install_script(app: Application) -> laravel::Result
         .json(form)
         .await
         .assert_redirect()
-        .assert_session_has("success", "Server created. skyportd saved the server state.");
+        .assert_session_has("success", "Server created. Gravity saved the server state.");
 
     let server = Server::query()
         .filter(Server::name.eq("Paper Survival"))

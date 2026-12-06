@@ -492,7 +492,7 @@ export default function ServerFirewall({ server, rules }: Props) {
                             Firewall rules are not enforced yet
                         </AlertTitle>
                         <AlertDescription>
-                            Rules are saved and sent to the node, but skyportd
+                            Rules are saved and sent to the node, but Gravity
                             does not apply them to network traffic yet. Do not
                             rely on these rules to block access to this server.
                         </AlertDescription>

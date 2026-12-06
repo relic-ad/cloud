@@ -244,7 +244,7 @@ pub async fn set_password_hash(user: &crate::models::User, hash: &str) -> larave
     Ok(())
 }
 
-/// Fakes every skyportd daemon: requests that no `.with(..)` pattern matches fail, so a test
+/// Fakes every Gravity daemon: requests that no `.with(..)` pattern matches fail, so a test
 /// names each daemon call it expects, for example
 /// `fake_daemon().with(&daemon_url(&node, "/api/servers/*"), json!({}))`. Keep the handle alive
 /// for the test, and assert on it with `assert_sent`.
@@ -261,7 +261,7 @@ pub fn daemon_url(node: &crate::models::Node, path: &str) -> String {
 /// The bearer token [`enrolled_node`] gives its daemon.
 pub const DAEMON_TOKEN: &str = "daemon-callback-token";
 
-/// A node that has enrolled with skyportd: it has a daemon UUID and a credential whose callback
+/// A node that has enrolled with Gravity: it has a daemon UUID and a credential whose callback
 /// token is [`DAEMON_TOKEN`], so `daemon::DaemonClient::for_node` can call it.
 pub async fn enrolled_node() -> laravel::Result<crate::models::Node> {
     use crate::models::{Node, NodeCredential};

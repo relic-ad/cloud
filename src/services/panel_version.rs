@@ -32,11 +32,11 @@ pub fn commit() -> String {
         .clone()
 }
 
-/// Why a daemon speaking another protocol version is refused. skyportd treats a message containing
-/// "isn't compatible with Skyport panel" as fatal, so keep the wording.
+/// Why a daemon speaking another protocol version is refused. Gravity treats a message containing
+/// "isn't compatible with panel protocol" as fatal, so keep the wording.
 pub fn incompatible_message() -> String {
     format!(
-        "This version of skyportd isn't compatible with Skyport panel protocol v{}.",
+        "This version of Gravity isn't compatible with panel protocol v{}.",
         protocol()
     )
 }
@@ -61,7 +61,7 @@ mod tests {
         assert_eq!(ensure_compatible(4), Err(incompatible_message()));
         assert_eq!(
             incompatible_message(),
-            "This version of skyportd isn't compatible with Skyport panel protocol v3."
+            "This version of Gravity isn't compatible with panel protocol v3."
         );
     }
 }

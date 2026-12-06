@@ -1,5 +1,5 @@
 //! The Client API's file manager (the PHP panel's `Api\V1\Client\ServerFileController`): every
-//! endpoint proxies to skyportd through `daemon::files`, and a daemon failure is a `422` with the
+//! endpoint proxies to Gravity through `daemon::files`, and a daemon failure is a `422` with the
 //! `DaemonFilesystemError` code.
 //!
 //! The endpoints with a PHP form request authorize it first, as `authorize()` does: the key must

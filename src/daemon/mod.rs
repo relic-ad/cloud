@@ -1,6 +1,6 @@
-//! The skyportd HTTP client core: how the panel addresses a node's daemon.
+//! The Gravity HTTP client core: how the panel addresses a node's daemon.
 //!
-//! Every PHP service that calls skyportd (`ServerPowerService`, `ServerFilesystemService`,
+//! Every PHP service that calls Gravity (`ServerPowerService`, `ServerFilesystemService`,
 //! `ServerBackupService`, `ServerTransferService`, ...) repeats the same steps, which live here:
 //!
 //! - the node must be enrolled: it needs a `daemon_uuid` and a credential with a

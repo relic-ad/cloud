@@ -97,7 +97,7 @@ async fn server_owner_can_update_the_server_name(app: Application) -> laravel::R
         .assert_redirect()
         .assert_session_has(
             "success",
-            "Server settings updated. skyportd saved the new server state.",
+            "Server settings updated. Gravity saved the new server state.",
         );
 
     assert_eq!(Server::find_or_fail(f.server.id).await?.name, "Alpha Prime");
@@ -134,7 +134,7 @@ async fn failed_syncs_report_settings_updated_with_a_warning(app: Application) -
         .assert_session_has("success", "Settings updated.")
         .assert_session_has(
             "warning",
-            "skyportd could not be updated automatically. This server will need to be synced later.",
+            "Gravity could not be updated automatically. This server will need to be synced later.",
         );
     app.patch(url(&f, "/startup"))
         .acting_as(&f.owner)
@@ -143,7 +143,7 @@ async fn failed_syncs_report_settings_updated_with_a_warning(app: Application) -
         .assert_session_has("success", "Settings updated.")
         .assert_session_has(
             "warning",
-            "skyportd could not be updated automatically. The new Docker image will be applied once this server can be synced again.",
+            "Gravity could not be updated automatically. The new Docker image will be applied once this server can be synced again.",
         );
 
     Ok(())

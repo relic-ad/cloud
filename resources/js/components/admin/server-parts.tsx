@@ -509,7 +509,7 @@ export function ServerFormFields({
                         Skip the install script
                     </span>
                     <span className="text-xs text-muted-foreground">
-                        skyportd starts the server without running the cargo's
+                        Gravity starts the server without running the cargo's
                         install script, now and on reinstalls. Use it when the
                         files are already in place.
                     </span>

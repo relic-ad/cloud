@@ -1,4 +1,4 @@
-//! `POST /api/daemon/servers/{server}/backups/{backup}/upload`: skyportd made an archive for a
+//! `POST /api/daemon/servers/{server}/backups/{backup}/upload`: Gravity made an archive for a
 //! backup kept in S3 and asks where to upload it. The panel starts a multipart upload and answers
 //! with a presigned URL per part, and the URLs that complete or abort it.
 

@@ -1,4 +1,4 @@
-//! SSH keys: users add public keys on the security page, and skyportd's SFTP server logs them in
+//! SSH keys: users add public keys on the security page, and Gravity's SFTP server logs them in
 //! with those keys through `POST /api/daemon/sftp/auth`.
 
 use app::models::{Allocation, Node, NodeCredential, Server, User, UserSshKey};

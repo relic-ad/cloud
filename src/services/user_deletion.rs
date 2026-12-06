@@ -64,7 +64,7 @@ pub async fn delete_by_ids(ids: &[i64]) -> laravel::Result<DeletionResult> {
                     server_id = server.id,
                     user_id = server.user_id,
                     node_id = server.node_id,
-                    "Failed to notify skyportd to remove server during user deletion."
+                    "Failed to notify Gravity to remove server during user deletion."
                 );
             }
             remote_failures += database_provisioner::drop_all_for_servers(&[server.id]).await?;
@@ -82,7 +82,7 @@ pub async fn delete_by_ids(ids: &[i64]) -> laravel::Result<DeletionResult> {
         if committed.unnotified_servers > 0 {
             tracing::warn!(
                 servers = committed.unnotified_servers,
-                "Server was assigned during user deletion after retry limit and could not be removed from skyportd."
+                "Server was assigned during user deletion after retry limit and could not be removed from Gravity."
             );
         }
 

@@ -1,4 +1,4 @@
-//! S3 backup storage: the admin settings, the upload plan skyportd asks for, and the multipart
+//! S3 backup storage: the admin settings, the upload plan Gravity asks for, and the multipart
 //! upload state the panel keeps for a backup.
 
 use std::io::{BufRead, BufReader, Read, Write};

@@ -381,7 +381,7 @@ pub async fn destroy(acting: Authenticated<User>, target: User, request: Request
     if result.remote_failures > 0 {
         return Ok(response.with(
             "warning",
-            "Some servers owned by this user could not be removed from skyportd automatically. They may still exist on the node until reconciled.",
+            "Some servers owned by this user could not be removed from Gravity automatically. They may still exist on the node until reconciled.",
         ));
     }
 
@@ -407,7 +407,7 @@ pub async fn bulk_destroy(
     if result.remote_failures > 0 {
         return Ok(response.with(
             "warning",
-            "Some servers owned by the deleted users could not be removed from skyportd automatically. They may still exist on the node until reconciled.",
+            "Some servers owned by the deleted users could not be removed from Gravity automatically. They may still exist on the node until reconciled.",
         ));
     }
 

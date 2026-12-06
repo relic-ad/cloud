@@ -333,16 +333,16 @@ pub async fn update(mut node: Node, Valid(input): Valid<UpdateNode>) -> laravel:
     let node = Node::find_or_fail(node.id).await?;
     let configuration = node_configuration::configuration_payload(&node).await?;
     if daemon::admin::push_node_configuration(&target, configuration).await {
-        return Ok(success("Node updated. skyportd applied the new configuration."));
+        return Ok(success("Node updated. Gravity applied the new configuration."));
     }
 
     Ok(success("Node updated.").with(
         "warning",
-        "skyportd could not be updated automatically. This node will need to be reconfigured.",
+        "Gravity could not be updated automatically. This node will need to be reconfigured.",
     ))
 }
 
-/// Issues an enrollment token for skyportd's `configure` command.
+/// Issues an enrollment token for Gravity's `configure` command.
 pub async fn configure_token(mut node: Node) -> laravel::Result<Json<Value>> {
     let issued = node_configuration::issue(&mut node).await?;
 

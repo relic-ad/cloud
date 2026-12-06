@@ -1,6 +1,6 @@
-//! The routes skyportd calls (`/api/daemon/*`, the PHP panel's `App\Http\Controllers\Daemon`).
+//! The routes Gravity calls (`/api/daemon/*`, the PHP panel's `App\Http\Controllers\Daemon`).
 //! Each authenticates the daemon by the bearer secret it got at enrollment; failures answer JSON
-//! `{"message": ..}` with the PHP panel's statuses, which skyportd shows or acts on.
+//! `{"message": ..}` with the PHP panel's statuses, which Gravity shows or acts on.
 
 pub mod activity;
 pub mod backup_upload;

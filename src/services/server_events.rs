@@ -1,5 +1,5 @@
 //! A server's lifecycle history (`server_events`): what admins and users did to it, and the
-//! install, failure and crash reports skyportd sent about it.
+//! install, failure and crash reports Gravity sent about it.
 
 use laravel::model::create;
 
@@ -53,8 +53,8 @@ async fn prune(server_id: i64) -> laravel::Result<()> {
     Ok(())
 }
 
-/// The events a status report from skyportd stands for: `previous` and `previous_error` are the
-/// server's status and last error before it, `status` and `error` what skyportd reported.
+/// The events a status report from Gravity stands for: `previous` and `previous_error` are the
+/// server's status and last error before it, `status` and `error` what Gravity reported.
 pub fn for_status_change<'a>(
     previous: &str,
     previous_error: Option<&str>,

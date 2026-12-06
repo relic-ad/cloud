@@ -1,5 +1,5 @@
 //! Private networks between one owner's servers on a node (PHP's `ServerInterconnectService`).
-//! Every change pushes the configuration of the servers whose membership changed to skyportd.
+//! Every change pushes the configuration of the servers whose membership changed to Gravity.
 
 use laravel::db;
 use laravel::model::create;

@@ -1,4 +1,4 @@
-//! The server filesystem on skyportd (PHP's `ServerFilesystemService`). Every call returns the
+//! The server filesystem on Gravity (PHP's `ServerFilesystemService`). Every call returns the
 //! daemon's JSON object, or the message the file manager shows.
 
 use laravel::http::Method;

@@ -337,7 +337,7 @@ pub async fn destroy(auth: ApiAuth, user: User) -> laravel::Result<Response> {
                 "deleted": true,
                 "deleted_servers": result.deleted_servers,
                 "remote_failures": result.remote_failures,
-                "warning": "Some servers owned by this user could not be removed from skyportd automatically.",
+                "warning": "Some servers owned by this user could not be removed from Gravity automatically.",
             }),
             StatusCode::OK,
             None,

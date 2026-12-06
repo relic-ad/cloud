@@ -95,7 +95,7 @@ pub async fn issue_websocket_token(
         "permissions": daemon_permissions(permissions),
         "protocol_version": PROTOCOL_VERSION,
         "server_id": server.id,
-        // skyportd records console commands and power actions against this user.
+        // Gravity records console commands and power actions against this user.
         "user_id": user_id,
     });
     let payload_hex = hex::encode(serde_json::to_string(&payload)?.replace('/', "\\/"));

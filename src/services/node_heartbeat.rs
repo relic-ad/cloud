@@ -1,4 +1,4 @@
-//! Daemon heartbeats (the PHP panel's `NodeHeartbeatService`): skyportd reports in every 30
+//! Daemon heartbeats (the PHP panel's `NodeHeartbeatService`): Gravity reports in every 30
 //! seconds with its identity and host metadata, and gets back the node configuration and the
 //! servers the panel expects on the node.
 
@@ -47,7 +47,7 @@ const INTEGER_KEYS: [&str; 5] = [
 ];
 
 /// Records a heartbeat from the daemon holding `daemon_secret`. The inner error is the message
-/// skyportd gets with a `422`.
+/// Gravity gets with a `422`.
 pub async fn record(daemon_secret: &str, heartbeat: &Heartbeat<'_>) -> laravel::Result<Result<Recorded, String>> {
     let Some(credential) = node_configuration::credential_for_secret(daemon_secret).await? else {
         return Ok(Err("The daemon secret is invalid.".to_owned()));

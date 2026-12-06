@@ -926,7 +926,7 @@ async fn purge_from_source_node(source_node: &Node, server_id: i64) -> laravel::
     match daemon::admin::delete_server_from_node(source_node, server_id).await {
         Ok(response) if daemon::admin::volume_was_purged(&response) => Ok(None),
         Ok(_) => Ok(Some(
-            "The source node runs an older skyportd that keeps server files on deletion. Update skyportd there; the cleanup is retried automatically."
+            "The source node runs an older Gravity that keeps server files on deletion. Update Gravity there; the cleanup is retried automatically."
                 .to_owned(),
         )),
         Err(DaemonError::NotConfigured | DaemonError::InvalidUrl(_)) => Ok(Some(
